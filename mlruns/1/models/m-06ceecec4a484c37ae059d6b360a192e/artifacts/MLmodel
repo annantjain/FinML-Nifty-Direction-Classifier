@@ -1,0 +1,23 @@
+artifact_path: file:///C:/Users/annan/Documents/FinML Project/mlruns/1/models/m-06ceecec4a484c37ae059d6b360a192e/artifacts
+flavors:
+  lightgbm:
+    code: null
+    data: model.pkl
+    lgb_version: 4.6.0
+    model_class: lightgbm.sklearn.LGBMClassifier
+    serialization_format: cloudpickle
+    skops_trusted_types: null
+  python_function:
+    data: model.pkl
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.lightgbm
+    python_version: 3.12.0
+mlflow_version: 3.12.0
+model_id: m-06ceecec4a484c37ae059d6b360a192e
+model_size_bytes: 8586
+model_uuid: m-06ceecec4a484c37ae059d6b360a192e
+prompts: null
+run_id: 97e310bd380649c0aa152dade955623f
+utc_time_created: '2026-05-14 05:35:45.395188'

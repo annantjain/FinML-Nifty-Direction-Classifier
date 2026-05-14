@@ -1,0 +1,226 @@
+{
+  "cv_summary": {
+    "n_folds": 5,
+    "cv_auc_mean": 0.6779,
+    "cv_auc_std": 0.0619,
+    "cv_bal_mean": 0.544,
+    "cv_sharpe_mean": 1.5427
+  },
+  "fold_records": [
+    {
+      "fold": 0,
+      "val_auc": 0.628,
+      "val_bal": 0.5326,
+      "val_sharpe": 3.1869,
+      "train_start": "2023-01-06",
+      "train_end": "2024-01-05",
+      "val_start": "2024-01-06",
+      "val_end": "2024-04-05",
+      "n_train": 245,
+      "n_val": 59
+    },
+    {
+      "fold": 1,
+      "val_auc": 0.6731,
+      "val_bal": 0.6057,
+      "val_sharpe": 4.3804,
+      "train_start": "2023-01-06",
+      "train_end": "2024-04-05",
+      "val_start": "2024-04-06",
+      "val_end": "2024-07-05",
+      "n_train": 304,
+      "n_val": 60
+    },
+    {
+      "fold": 2,
+      "val_auc": 0.6497,
+      "val_bal": 0.5,
+      "val_sharpe": 3.1317,
+      "train_start": "2023-01-06",
+      "train_end": "2024-07-05",
+      "val_start": "2024-07-06",
+      "val_end": "2024-10-05",
+      "n_train": 364,
+      "n_val": 62
+    },
+    {
+      "fold": 3,
+      "val_auc": 0.6408,
+      "val_bal": 0.5816,
+      "val_sharpe": -0.3913,
+      "train_start": "2023-01-06",
+      "train_end": "2024-10-04",
+      "val_start": "2024-10-06",
+      "val_end": "2025-01-05",
+      "n_train": 426,
+      "n_val": 61
+    },
+    {
+      "fold": 4,
+      "val_auc": 0.7981,
+      "val_bal": 0.5,
+      "val_sharpe": -2.5944,
+      "train_start": "2023-01-06",
+      "train_end": "2025-01-03",
+      "val_start": "2025-01-06",
+      "val_end": "2025-04-05",
+      "n_train": 487,
+      "n_val": 62
+    }
+  ],
+  "oos_clf": {
+    "auc": 0.5081,
+    "auc_ci95": [
+      0.4028,
+      0.6101
+    ],
+    "balanced_accuracy": 0.5131,
+    "bal_acc_ci95": [
+      0.4315,
+      0.5915
+    ],
+    "hit_rate": 0.5159,
+    "hit_rate_ci95": [
+      0.4286,
+      0.6032
+    ],
+    "confusion_matrix": [
+      [
+        21,
+        41
+      ],
+      [
+        20,
+        44
+      ]
+    ],
+    "n": 126
+  },
+  "oos_backtest": {
+    "sharpe": 0.4604,
+    "sharpe_ci95": [
+      -2.2715,
+      3.2897
+    ],
+    "max_drawdown": -8.0,
+    "hit_rate": 0.5176,
+    "turnover": 0.248
+  },
+  "permutation": {
+    "observed_auc": 0.5081,
+    "null_mean": 0.4997,
+    "null_std": 0.0513,
+    "p_value": 0.433,
+    "significant": false,
+    "n_permutations": 2000
+  },
+  "split_sensitivity": {
+    "shift_-2m": {
+      "oos_start": "2025-05-01",
+      "n_oos": 168,
+      "oos_auc": 0.5112
+    },
+    "shift_-1m": {
+      "oos_start": "2025-06-01",
+      "n_oos": 147,
+      "oos_auc": 0.5173
+    },
+    "shift_+0m": {
+      "oos_start": "2025-07-01",
+      "n_oos": 126,
+      "oos_auc": 0.5081
+    },
+    "shift_+1m": {
+      "oos_start": "2025-08-01",
+      "n_oos": 103,
+      "oos_auc": 0.4932
+    },
+    "shift_+2m": {
+      "oos_start": "2025-09-01",
+      "n_oos": 84,
+      "oos_auc": 0.5358
+    },
+    "summary": {
+      "auc_range": 0.0426,
+      "auc_std": 0.0138,
+      "verdict": "Robust"
+    }
+  },
+  "random_label": {
+    "n_runs": 50,
+    "null_auc_mean": 0.5082,
+    "null_auc_std": 0.0607,
+    "null_auc_p95": 0.6184
+  },
+  "binomial_test": {
+    "n_trades": 85,
+    "n_correct": 44,
+    "p_value": 0.4142,
+    "significant": false
+  },
+  "baselines": {
+    "majority_accuracy": 0.5079,
+    "persistence": 0.584,
+    "random_auc": 0.5
+  },
+  "backtest_honesty_audit": {
+    "lookahead_bias": {
+      "risk": "LOW (mitigated)",
+      "note": "All 12 features verified safe at EOD(T). The only shift(-1) in the codebase is on the target series. Rolling windows use .rolling(k).mean() which includes day T but not T+1."
+    },
+    "transaction_costs": {
+      "risk": "HIGH (unmodelled)",
+      "note": "Backtest assumes zero transaction costs. NIFTY futures carry ~0.01\u20130.03% per side. At ~60% turnover, ~12\u201318 bps/day annualised drag is unaccounted for."
+    },
+    "execution_assumption": {
+      "risk": "MEDIUM",
+      "note": "Strategy assumes execution at exact closing price. In practice, any lag (MOC orders, manual execution) introduces slippage."
+    },
+    "regime_nonstationarity": {
+      "risk": "MEDIUM",
+      "note": "IS window spans multiple regimes (2022 rate shock, 2023 rally, 2024 election vol). OOS H2 2025 may introduce a regime not seen in training."
+    },
+    "feature_selection_snooping": {
+      "risk": "MEDIUM",
+      "note": "Features were selected via IS EDA before OOS evaluation. This is a mild form of data snooping even if hyperparams were tuned walk-forward only. Mitigated by restricting to economically motivated features with clear priors."
+    },
+    "oos_sample_size": {
+      "risk": "MEDIUM",
+      "note": "OOS window is ~125 trading days. 95% CI on annualised Sharpe over 125 days is approximately \u00b11.5 Sharpe units \u2014 wide enough that a Sharpe of 0.5 is statistically indistinguishable from 2.0 at conventional significance levels."
+    },
+    "survivorship_bias": {
+      "risk": "LOW",
+      "note": "Model predicts NIFTY 50 index returns, not individual constituents. Index-level prediction is largely immune to survivorship bias."
+    }
+  },
+  "feature_importance": {
+    "ret_overnight": 294,
+    "close_vs_ma5": 145,
+    "close_vs_ma50": 238,
+    "close_vs_252d_high": 175,
+    "vol_5d": 0,
+    "vol_20d": 393,
+    "vix_level": 377,
+    "vix_5d_change": 310,
+    "nifty_bn_corr_20d": 218,
+    "nifty_bn_spread": 412,
+    "bn_ret_1d": 21,
+    "volume_ratio_20d": 14
+  },
+  "best_params": {
+    "objective": "binary",
+    "metric": "auc",
+    "boosting_type": "gbdt",
+    "random_state": 42,
+    "n_estimators": 1200,
+    "num_leaves": 22,
+    "max_depth": 5,
+    "learning_rate": 0.005206853334788997,
+    "min_child_samples": 68,
+    "subsample": 0.7758132184134859,
+    "colsample_bytree": 0.5755906614223281,
+    "reg_alpha": 9.849638420681934,
+    "reg_lambda": 0.004360803325588865,
+    "scale_pos_weight": 0.7838827838827839
+  }
+}

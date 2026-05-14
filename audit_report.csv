@@ -1,0 +1,12 @@
+source,check,n_violations,severity,sample_dates,note
+nifty,V>0,8,HIGH,"[datetime.date(2022, 8, 16), datetime.date(2023, 3, 22), datetime.date(2023, 8, 16), datetime.date(2024, 2, 19), datetime.date(2024, 4, 1)]",Non-positive volume
+nifty,outlier_ret,3,HIGH,"[datetime.date(2022, 2, 24), datetime.date(2024, 6, 4), datetime.date(2025, 5, 12)]",Return z-score > 4
+nifty,duplicate_dates,0,OK,,No duplicates
+banknifty,V>0,6,HIGH,"[datetime.date(2022, 8, 16), datetime.date(2023, 3, 22), datetime.date(2023, 8, 16), datetime.date(2024, 7, 1), datetime.date(2024, 7, 2)]",Non-positive volume
+banknifty,outlier_ret,6,HIGH,"[datetime.date(2022, 2, 14), datetime.date(2022, 2, 24), datetime.date(2022, 3, 7), datetime.date(2024, 1, 17), datetime.date(2024, 6, 4)]",Return z-score > 4
+banknifty,duplicate_dates,0,OK,,No duplicates
+vix,duplicate_dates,0,OK,,No duplicates
+nifty,calendar_alignment,0,OK,,Perfectly aligned with other sources
+banknifty,calendar_alignment,1,MEDIUM,"[datetime.date(2025, 2, 1)]",1 dates present in other files but missing here
+vix,calendar_alignment,5,MEDIUM,"[datetime.date(2022, 12, 26), datetime.date(2024, 1, 1), datetime.date(2024, 2, 19), datetime.date(2025, 1, 1), datetime.date(2025, 2, 1)]",5 dates present in other files but missing here
+starter_features,nan_audit_ma5_smooth_signal,4,HIGH,,"4 NaN total; 2 leading (warm-up), 2 trailing — TRAILING NaNs suggest a FORWARD SHIFT (lookahead). DROP."
